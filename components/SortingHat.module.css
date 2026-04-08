@@ -1,0 +1,576 @@
+.hatContainer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+}
+
+/* Sorting Hat */
+.hat {
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+  position: relative;
+  animation: hovering 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hatVisual {
+  font-size: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: hatBounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5)) 
+          drop-shadow(0 0 20px rgba(218, 165, 32, 0.6));
+}
+
+.hatEmoji {
+  display: inline-block;
+  transform: perspective(1000px) rotateX(-10deg);
+}
+
+.hatGlow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(218, 165, 32, 0.4) 0%, transparent 70%);
+  animation: glowPulse 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes hatBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.05);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+.hat:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 15px 40px rgba(218, 165, 32, 0.8));
+}
+
+.hat:hover .hatVisual {
+  filter: drop-shadow(0 15px 40px rgba(218, 165, 32, 0.8)) 
+          drop-shadow(0 0 30px rgba(255, 255, 0, 0.6));
+  animation: hatWiggle 0.5s ease-in-out;
+}
+
+@keyframes hatWiggle {
+  0%, 100% { transform: rotateZ(0deg); }
+  25% { transform: rotateZ(-5deg); }
+  75% { transform: rotateZ(5deg); }
+}
+
+@keyframes hovering {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Hat Top - Main pointy part with ridges */
+.hatTop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 70px solid #8B6F47;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6));
+  background: linear-gradient(135deg, #A0826D 0%, #6B5344 50%, #4A3728 100%);
+}
+
+/* Ridges texture effect */
+.hatTop::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: -20px;
+  width: 40px;
+  height: 60px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.1) 3px,
+    rgba(0, 0, 0, 0.1) 6px
+  );
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 60px solid transparent;
+  filter: drop-shadow(inset 2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.hatTop::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -20px;
+  width: 40px;
+  height: 60px;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.15) 3px,
+    rgba(0, 0, 0, 0.15) 6px
+  );
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 60px solid transparent;
+}
+
+.hat.gryffindor .hatTop {
+  border-bottom-color: #8B4513;
+  background: linear-gradient(135deg, #A0400A 0%, #6B2D0F 50%, #4A1F0A 100%);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(220, 20, 60, 0.3));
+}
+
+.hat.slytherin .hatTop {
+  border-bottom-color: #2D5016;
+  background: linear-gradient(135deg, #3D7F1F 0%, #1F4510 50%, #0D2408 100%);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(0, 200, 83, 0.3));
+}
+
+.hat.ravenclaw .hatTop {
+  border-bottom-color: #2D3B5C;
+  background: linear-gradient(135deg, #3D5F8F 0%, #1F3A6B 50%, #0D1F45 100%);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(65, 105, 225, 0.3));
+}
+
+.hat.hufflepuff .hatTop {
+  border-bottom-color: #8B6F47;
+  background: linear-gradient(135deg, #D4A574 0%, #8B6F47 50%, #5C4033 100%);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.2));
+}
+
+/* Hat Brim - Cloth-like with wrinkles */
+.hatBrim {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 30px;
+  background: linear-gradient(to bottom, #9B8B7E 0%, #7A6A5C 50%, #5C4C44 100%);
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.1),
+              inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Brim texture with folds */
+.hatBrim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 8px,
+    rgba(0, 0, 0, 0.08) 8px,
+    rgba(0, 0, 0, 0.08) 10px,
+    transparent 10px,
+    transparent 18px,
+    rgba(0, 0, 0, 0.06) 18px,
+    rgba(0, 0, 0, 0.06) 20px
+  );
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+}
+
+.hatBrim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 5px,
+    rgba(255, 255, 255, 0.03) 5px,
+    rgba(255, 255, 255, 0.03) 7px
+  );
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+}
+
+/* House-Specific Brim Colors */
+.hat.gryffindor .hatBrim {
+  background: linear-gradient(to bottom, #A0400A 0%, #6B2D0F 100%);
+}
+
+.hat.slytherin .hatBrim {
+  background: linear-gradient(to bottom, #3D7F1F 0%, #1F4510 100%);
+}
+
+.hat.ravenclaw .hatBrim {
+  background: linear-gradient(to bottom, #3D5F8F 0%, #1F3A6B 100%);
+}
+
+.hat.hufflepuff .hatBrim {
+  background: linear-gradient(to bottom, #D4A574 0%, #8B6F47 100%);
+}
+
+/* Hat Ribbon */
+.hatRibbon {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 8px;
+  background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+  border-radius: 4px;
+  animation: ribbonFlow 2s ease-in-out infinite;
+}
+
+@keyframes ribbonFlow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.hat.animating .hatTop {
+  animation: hatShake 0.6s ease-in-out;
+}
+
+@keyframes hatShake {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(-50%) rotate(3deg);
+  }
+}
+
+/* Particles */
+.particlesContainer {
+  position: absolute;
+  width: 100px;
+  height: 150px;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #FFD700, #FFA500);
+  border-radius: 50%;
+  animation: float 3s infinite ease-in-out;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) translateX(10px);
+  }
+}
+
+/* Chat Container */
+.chatContainer {
+  position: absolute;
+  bottom: 120px;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.8) translateY(20px);
+}
+
+.chatContainer.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.chatBox {
+  background: linear-gradient(135deg, rgba(255, 250, 230, 0.98) 0%, rgba(255, 248, 220, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  width: 350px;
+  max-height: 500px;
+  border: 2px solid #FFD700;
+  position: relative;
+  overflow: hidden;
+}
+
+.chatBox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #FF1744, #FFD700, #00E676, #00BCD4);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.chatBox.gryffindor {
+  border-color: #DC143C;
+  background: linear-gradient(135deg, rgba(255, 240, 245, 0.98) 0%, rgba(255, 235, 238, 0.95) 100%);
+}
+
+.chatBox.slytherin {
+  border-color: #00C853;
+  background: linear-gradient(135deg, rgba(224, 255, 241, 0.98) 0%, rgba(200, 255, 225, 0.95) 100%);
+}
+
+.chatBox.ravenclaw {
+  border-color: #4169E1;
+  background: linear-gradient(135deg, rgba(230, 245, 255, 0.98) 0%, rgba(220, 240, 255, 0.95) 100%);
+}
+
+.chatBox.hufflepuff {
+  border-color: #FFD700;
+  background: linear-gradient(135deg, rgba(255, 250, 230, 0.98) 0%, rgba(255, 248, 220, 0.95) 100%);
+}
+
+.chatMessages {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.message {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  animation: messageAppear 0.5s ease-out;
+  border-left: 4px solid #FFD700;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.message.gryffindor {
+  background: linear-gradient(135deg, #FFE0E6, #FFD4E0);
+  border-left-color: #DC143C;
+  color: #5D0000;
+}
+
+.message.slytherin {
+  background: linear-gradient(135deg, #E0FFF0, #D0FFED);
+  border-left-color: #00C853;
+  color: #00332E;
+}
+
+.message.ravenclaw {
+  background: linear-gradient(135deg, #E3F2FD, #D5EAFF);
+  border-left-color: #4169E1;
+  color: #0033B3;
+}
+
+.message.hufflepuff {
+  background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+  border-left-color: #FFD700;
+  color: #5D4037;
+}
+
+.message p {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Chat Actions */
+.chatActions {
+  border-top: 2px solid rgba(0, 0, 0, 0.1);
+  padding-top: 12px;
+}
+
+.prophexyBtn {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.prophexyBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+}
+
+.spellGuide {
+  font-size: 12px;
+}
+
+.spellGuide h4 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-weight: 700;
+}
+
+.spell {
+  padding: 6px;
+  margin-bottom: 6px;
+  background: rgba(255, 215, 0, 0.15);
+  border-radius: 6px;
+  border-left: 3px solid #FFD700;
+  color: #333;
+}
+
+.spell strong {
+  color: #DC143C;
+}
+
+/* House Crests */
+.houseCrests {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.crest {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.crest:hover {
+  transform: scale(1.15);
+}
+
+.crest.gryffindor {
+  background: linear-gradient(135deg, #FFE0E6, #FFD4E0);
+  border-color: #DC143C;
+}
+
+.crest.slytherin {
+  background: linear-gradient(135deg, #E0FFF0, #D0FFED);
+  border-color: #00C853;
+}
+
+.crest.ravenclaw {
+  background: linear-gradient(135deg, #E3F2FD, #D5EAFF);
+  border-color: #4169E1;
+}
+
+.crest.hufflepuff {
+  background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+  border-color: #FFD700;
+}
+
+.crest.active {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px currentColor;
+  font-size: 28px;
+}
+
+/* Scrollbar Styling */
+.chatMessages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatMessages::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.chatMessages::-webkit-scrollbar-thumb {
+  background: #FFD700;
+  border-radius: 10px;
+}
+
+.chatMessages::-webkit-scrollbar-thumb:hover {
+  background: #FFA500;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .hatContainer {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .hat {
+    width: 60px;
+    height: 80px;
+  }
+
+  .hatTop {
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 40px solid #8B4513;
+  }
+
+  .chatBox {
+    width: 280px;
+    padding: 15px;
+  }
+}

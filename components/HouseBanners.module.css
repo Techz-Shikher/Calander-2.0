@@ -1,0 +1,182 @@
+.houseBannersContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding: 30px 20px;
+  min-height: 300px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left Banner */
+.banner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 3/4;
+  max-width: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transform: perspective(1000px) rotateY(-15deg);
+  transition: transform 0.4s ease;
+}
+
+.banner:hover {
+  transform: perspective(1000px) rotateY(-5deg) scale(1.05);
+}
+
+/* Center Banner with House Name */
+.bannerCenter {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 250px;
+  gap: 20px;
+  padding: 30px 20px;
+  z-index: 10;
+}
+
+.bannerImageCenter {
+  width: 180px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease;
+}
+
+.bannerCenter:hover .bannerImageCenter {
+  transform: scale(1.08) rotateZ(2deg);
+}
+
+.houseName {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.houseName:hover {
+  letter-spacing: 4px;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Banner Images */
+.bannerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.banner:hover .bannerImage {
+  transform: scale(1.1);
+}
+
+/* Right Banner */
+.banner:last-child {
+  transform: perspective(1000px) rotateY(15deg);
+}
+
+.banner:last-child:hover {
+  transform: perspective(1000px) rotateY(5deg) scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .houseBannersContainer {
+    gap: 15px;
+    padding: 20px 10px;
+  }
+
+  .bannerImageCenter {
+    width: 140px;
+    height: 190px;
+  }
+
+  .houseName {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+
+  .banner {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .houseBannersContainer {
+    flex-direction: column;
+    gap: 20px;
+    min-height: auto;
+  }
+
+  .banner {
+    transform: perspective(1000px) rotateY(0deg);
+    max-width: 100%;
+    max-height: 200px;
+  }
+
+  .banner:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+  }
+
+  .banner:last-child {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+
+  .banner:last-child:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+  }
+
+  .bannerCenter {
+    max-width: 100%;
+  }
+
+  .bannerImageCenter {
+    width: 120px;
+    height: 160px;
+  }
+
+  .houseName {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .houseBannersContainer {
+    padding: 15px 10px;
+  }
+
+  .bannerCenter {
+    gap: 15px;
+    padding: 20px 10px;
+  }
+
+  .bannerImageCenter {
+    width: 100px;
+    height: 140px;
+  }
+
+  .houseName {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .banner {
+    max-height: 150px;
+  }
+}
